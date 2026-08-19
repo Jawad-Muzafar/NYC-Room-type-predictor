@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYC Room Type Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="layout" id="card">
+    <section class="panel form-panel">
+      <div class="eyebrow">NYC Airbnb · Prediction</div>
+      <h1>Room Type Predictor</h1>
+      <p class="subtitle">Enter listing details to predict the room type and its probability breakdown.</p>
+
+      <form id="predict-form">
+        <div class="grid">
+
+          <div class="field">
+            <label for="latitude">Latitude</label>
+            <input type="number" step="0.000001" id="latitude" name="latitude" min="-90" max="90" required value="40.7128">
+          </div>
+
+          <div class="field">
+            <label for="longitude">Longitude</label>
+            <input type="number" step="0.000001" id="longitude" name="longitude" min="-180" max="180" required value="-74.0060">
+          </div>
+
+          <div class="field">
+            <label for="price">Price ($/night)</label>
+            <input type="number" step="0.01" id="price" name="price" min="0.01" required value="150">
+          </div>
+
+          <div class="field">
+            <label for="minimum_nights">Minimum Nights</label>
+            <input type="number" id="minimum_nights" name="minimum_nights" min="1" max="365" required value="3">
+          </div>
+
+          <div class="field">
+            <label for="number_of_reviews">Number of Reviews</label>
+            <input type="number" id="number_of_reviews" name="number_of_reviews" min="0" required value="25">
+          </div>
+
+          <div class="field">
+            <label for="reviews_per_month">Reviews / Month</label>
+            <input type="number" step="0.01" id="reviews_per_month" name="reviews_per_month" min="0" required value="1.5">
+          </div>
+
+          <div class="field">
+            <label for="calculated_host_listings_count">Host's Listings Count</label>
+            <input type="number" id="calculated_host_listings_count" name="calculated_host_listings_count" min="0" required value="2">
+          </div>
+
+          <div class="field">
+            <label for="availability_365">Availability (days/yr)</label>
+            <input type="number" id="availability_365" name="availability_365" min="0" max="365" required value="180">
+          </div>
+
+          <div class="field">
+            <label for="neighbourhood_group">Neighbourhood Group</label>
+            <select id="neighbourhood_group" name="neighbourhood_group" required>
+              <option value="Manhattan">Manhattan</option>
+              <option value="Brooklyn">Brooklyn</option>
+              <option value="Queens">Queens</option>
+              <option value="Bronx">Bronx</option>
+              <option value="Staten Island">Staten Island</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="neighbourhood">Neighbourhood</label>
+            <input type="text" id="neighbourhood" name="neighbourhood" required value="Harlem">
+          </div>
+
+        </div>
+
+        <button type="submit" id="submit-btn">
+          <span class="btn-label">Predict Room Type</span>
+        </button>
+      </form>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section class="panel result-panel">
+      <div id="placeholder" class="placeholder">
+        <div class="placeholder-icon">🏙️</div>
+        <p>Fill in the listing details and hit predict to see the result here.</p>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="predicted-badge">
+          <span class="predicted-label">Predicted Room Type</span>
+          <span id="predicted-value" class="predicted-value"></span>
+        </div>
+
+        <div id="prob-bars" class="prob-bars"></div>
+      </div>
+    </section>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
